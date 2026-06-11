@@ -56,9 +56,22 @@ If the target project already has an `AGENTS.md`, merge the wiki sections instea
 - Keep pages atomic. Split pages when they exceed the limits in `AGENTS.md`.
 - Run lint periodically, especially after several ingests or schema changes.
 
+## Optional tooling
+
+The wiki is plain markdown, so tools from the wider ecosystem plug in without changes:
+
+- **[Obsidian](https://obsidian.md)** — open the project as a vault to browse the wiki while the agent edits it; graph view shows hubs and orphans at a glance.
+- **Obsidian Web Clipper** — converts web articles to markdown for quick capture into `raw/`. Set the attachment folder to `raw/assets/` so images are stored locally instead of as fragile URLs.
+- **Dataview** (Obsidian plugin) — page frontmatter is already query-ready for dynamic tables over types, tags, and dates.
+- **[Marp](https://marp.app)** — markdown slide decks; ask the agent to file a query answer as a deck when prose is the wrong format.
+- **[qmd](https://github.com/tobi/qmd)** — local hybrid BM25/vector search over markdown, with a CLI and MCP server; an upgrade path when the bundled BM25 script stops being enough.
+
+None of these are required; adopt one when its workflow shows up, and record any conventions it introduces in `AGENTS.md`.
+
 ## Agent context file
 
 - **`AGENTS.md`** — wiki schema, project context and operation definitions for your coding agent.
+
 ## Dependencies
 
 Normal use has no runtime dependencies. The wiki is plain markdown plus a git repository. — no build step, no runtime, no packages. Works with any agentic coding tool that reads a context file.
