@@ -39,7 +39,7 @@ See `ingest-workflow.md`.
 ### Query
 
 Query answers come from the wiki, not from scanning every raw file. The agent reads the index, selects a small set of candidate pages, follows only useful links/backlinks, answers with citations, and offers to file `wiki/synthesis/` if it enriches the knowledge (compounding knowledge through good answers).
-The agent offerst to file; but the user can decline to file trivial answers.
+The agent offers to file, but the user can decline to file trivial answers.
 
 See `query-workflow.md`.
 

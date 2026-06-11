@@ -23,7 +23,7 @@ Confirm candidate pages by reading them. Do not create a duplicate just because 
 
 ## 4. Write The Source Summary
 
-Use the page template (`assets/page.md.template`) as a starting point amd create `wiki/sources/<source-slug>.md` with source frontmatter:
+Use the page template (`assets/page.md.template`) as a starting point and create `wiki/sources/<source-slug>.md` with source frontmatter:
 
 ```yaml
 ---

@@ -58,7 +58,7 @@ Use other names only when the project schema declares them. If the user already 
 
 ## Scale Discipline
 
-**Atomic pages.** Pages stay atomic. Soft cap: about 400 lines or 2,000 words. Hard cap: 800 lines. When these limits are reached, split it extracting sub-concepts into their own pages and link them to the parent page.
+**Atomic pages.** Pages stay atomic. Soft cap: about 400 lines or 2,000 words. Hard cap: 800 lines. When these limits are reached, split the page by extracting sub-concepts into their own pages and link them to the parent page.
 **Index-first navigation.** Always read `index.md` (or the relevant sharded index under `indexes/`) first to identify candidate pages, then go deep only on those. Index summaries should be short and useful enough to route queries.
 **Sharded indexes.** Shard `wiki/index.md` when it grows past about 300 lines or the wiki passes about 150 pages. Do it by moving category-specific entries into `indexes/<category>.md` files (e.g. `indexes/entities.md`, `indexes/concepts.md`, `indexes/sources.md`, or finer domain shards).
 **YAML frontmatter on every page.** Every page carries `title`, `type`, `tags`, `created`, and `updated`; non-source pages add `sources`, while source pages add `authors`, `url`, `raw`, and `ingested` instead. The `wiki_search.py` script can filter on these without reading page bodies. See `references/page-conventions.md`.
