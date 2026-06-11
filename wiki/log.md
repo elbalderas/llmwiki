@@ -1,0 +1,21 @@
+# Wiki Log
+
+Append-only operation history for this wiki. Add new entries at the bottom; do not edit or delete old entries.
+Use `## [YYYY-MM-DD] <operation> | <description>` for each entry so simple tools can parse the log.
+
+Operations:
+- `ingest` - a source was processed into the wiki.
+- `query` - a question was answered against the wiki, usually when filed back as synthesis.
+- `lint` - a health check was run.
+- `schema` - the schema changed.
+- `shard` - index layout changed.
+
+---
+
+## [2026-06-11] schema | Documented optional frontmatter fields (entities, concepts, question, sources_consulted)
+
+Added the reference-list fields already used by the skill workflows and scripts to the optional frontmatter spec in AGENTS.md.
+
+## [2026-06-11] schema | Defined gap-finding in the Lint operation
+
+Added gap-finding checks (concepts lacking pages, data gaps fillable by new sources) to AGENTS.md so the monthly gap-finding cadence references a defined operation.

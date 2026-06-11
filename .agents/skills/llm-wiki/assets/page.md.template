@@ -1,0 +1,31 @@
+---
+title: ""
+type: <source|entity|concept|synthesis>
+tags: []
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+# Non-source pages: keep `sources`. Source pages: delete it and uncomment the block below.
+sources: []
+# authors: []
+# url:
+# raw: raw/<source-slug>.<ext>
+# ingested: YYYY-MM-DD
+---
+
+# Title
+
+Lead paragraph: define the page topic and explain why it matters in one or two neutral sentences.
+
+## Section 1
+
+Body content. Use `[[wikilinks]]` for related pages. Frontmatter uses bare slugs; page bodies use double brackets.
+
+## Section 2
+
+More body content. Hedge claims that are source-specific or not yet corroborated.
+
+## Where this fits
+
+(For source pages.) Link the entity and concept pages this source touches:
+- [[entity-page-1]]
+- [[concept-page-1]]

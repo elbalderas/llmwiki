@@ -1,0 +1,66 @@
+# Agentic Knowledge Base Template
+
+A minimal markdown template for building a project knowledge base that an AI coding agent can maintain over time.
+
+Instead of re-deriving knowledge from raw sources on every question (RAG-style loop), the agent compiles sources into a persistent, cross-referenced wiki. You curate the sources and ask questions; the agent summarizes, links, reconciles, and keeps the knowledge base consistent.
+
+## Concept
+
+Three layers:
+
+```text
+raw/       Immutable source materials. Read-only and never edited by the agent.
+wiki/      Generated knowledge base pages maintained by the agent.
+AGENTS.md  Canonical schema and workflow instructions for this wiki instance.
+```
+
+Two files anchor the wiki:
+
+- `wiki/index.md` - catalog of all wiki pages with one-line summaries.
+- `wiki/log.md` - append-only record of ingests, filed queries, lints, schema changes, and sharding.
+
+## Operations
+
+The wiki is maintained through natural-language operations handled by the coding agent.
+
+| Operation | Trigger examples | What it does |
+|-----------|------------------|--------------|
+| Ingest | `ingest raw/file.md`, `add this paper to the wiki` | Reads a source, writes a source summary, creates or updates relevant pages, updates links and index entries. |
+| Query | Any question about accumulated knowledge | Reads the index first, drills into relevant pages, answers with wiki citations, and may offer to file the answer back as synthesis. |
+| Lint | `lint the wiki`, `audit the knowledge base` | Reports contradictions, stale claims, orphan pages, broken links, missing metadata, and index gaps. |
+
+Every substantial operation updates `wiki/log.md`. `wiki/index.md` is updated when pages are added, renamed, removed, or materially changed.
+
+## Start
+
+1. Ensure your coding agent reads `AGENTS.md` as project context.
+2. Add source files to `raw/`.
+3. Keep source files unchanged once added.
+4. Ask the agent to ingest sources, answer questions, or lint the wiki.
+5. Treat `AGENTS.md` as the source of truth for naming, frontmatter, page types, link syntax, index format, and log format.
+
+## Integrate
+
+To add this template to an existing project, copy these pieces into the project root:
+
+- `AGENTS.md` for the wiki schema and operating rules.
+- `wiki/` for the generated knowledge base.
+- `raw/` for immutable source material.
+- `.agents/skills/llm-wiki/` if your agent supports local skills and you want the helper scripts bundled with the project.
+
+If the target project already has an `AGENTS.md`, merge the wiki sections instead of overwriting the file.
+
+## Maintain
+
+- Keep `raw/` append-only. If a source needs annotation, create a wiki page that references it instead of editing the raw file.
+- Keep pages atomic. Split pages when they exceed the limits in `AGENTS.md`.
+- Run lint periodically, especially after several ingests or schema changes.
+
+## Agent context file
+
+- **`AGENTS.md`** — wiki schema, project context and operation definitions for your coding agent.
+## Dependencies
+
+Normal use has no runtime dependencies. The wiki is plain markdown plus a git repository. — no build step, no runtime, no packages. Works with any agentic coding tool that reads a context file.
+
+The bundled skill scripts can optionally lint, summarize stats, bootstrap a wiki, and search wiki pages.
