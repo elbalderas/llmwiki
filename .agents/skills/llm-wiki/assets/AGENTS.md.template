@@ -196,7 +196,7 @@ When useful, include affected sources, consulted pages, changed pages, or issue 
 Given a source file, URL content, or pasted text:
 
 1. If it is a file, confirm it belongs under `raw/` or ask before using another location.
-2. Read the source fully before making wiki edits; chunk large sources as needed.
+2. Read the source fully before making wiki edits. Chunk sources over roughly 5,000 words; never load a source whole if it would consume more than about a quarter of the context window.
 3. For interactively ingested sources, summarize the key takeaways and confirm emphasis with the user before writing to the wiki. Skip this step when batch-ingesting or when the user asked for unattended processing.
 4. Write or update one source-summary page in `wiki/sources/`.
 5. Identify entities, concepts, claims, contradictions, and synthesis worth persisting.

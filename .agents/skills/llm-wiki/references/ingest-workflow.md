@@ -11,7 +11,7 @@ Use a slugified filename: lowercase, hyphens for spaces, no special characters, 
 
 ## 2. Read The Source
 
-Read short sources directly. For long PDFs, books, transcripts, or large notes, read in chunks: map the sections first, then summarize each chunk before moving on.
+Read short sources directly. For long PDFs, books, transcripts, or large notes, read in chunks: map the sections first, then summarize each chunk before moving on. Treat roughly 5,000 words as the threshold for chunked reading, and never load a source whole if it would consume more than about a quarter of the context window.
 
 Only inspect images that appear load-bearing from the surrounding text, such as referenced figures, charts, or diagrams.
 

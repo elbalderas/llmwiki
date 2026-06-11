@@ -23,3 +23,7 @@ Added gap-finding checks (concepts lacking pages, data gaps fillable by new sour
 ## [2026-06-11] schema | Added pre-write takeaway discussion step to Ingest
 
 Interactive ingests now confirm emphasis with the user before wiki edits (AGENTS.md step 3, ingest-workflow step 3); batch/unattended ingests skip it. Resynced AGENTS.md.template with the live schema.
+
+## [2026-06-11] schema | Quantified source chunking thresholds
+
+Ingest now chunks sources over ~5,000 words and never loads a source exceeding ~25% of the context window in one read.

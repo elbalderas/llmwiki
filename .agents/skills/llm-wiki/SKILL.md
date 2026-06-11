@@ -65,7 +65,7 @@ Use other names only when the project schema declares them. If the user already 
 **Surgical edits, not rewrites.** Use `str_replace` when updating a page to touch only the relevant section. Avoid rewriting whole pages.
 **Backlink discovery via grep.** Use `grep -rl "\[\[entity-name\]\]" wiki/` to find a page that references a given entity.
 **Search script for large wikis.** Use `scripts/wiki_search.py` (BM25) as a fallback when index language does not match the query, or when the wiki passes about 300 pages. It does not replace index-first navigation.
-**Chunked source ingestion.** Large raw sources (long PDFs, book chapters, lengthy transcripts) should be read in chunks during ingest, not loaded whole. See the ingest workflow `references/ingest-workflow.md`.
+**Chunked source ingestion.** Large raw sources (roughly 5,000+ words: long PDFs, book chapters, lengthy transcripts) should be read in chunks during ingest, not loaded whole. See the ingest workflow `references/ingest-workflow.md`.
 - Use `scripts/wiki_lint.py` regularly enough that findings remain reviewable.
 
 The scaling details and migration thresholds are in `references/scaling-playbook.md`.
