@@ -17,8 +17,10 @@ Select a short candidate list from index summaries. If you need dozens of pages,
 When index language does not match the user's question, use the bundled search helper:
 
 ```bash
-python scripts/wiki_search.py "query terms" --top 10
+python <skill-dir>/scripts/wiki_search.py "query terms" --top 10
 ```
+
+`<skill-dir>` is this skill's directory — `.agents/skills/llm-wiki/` when bundled with the project.
 
 Useful filters include `--type`, `--tag`, `--since`, `--backlinks`, and `--top-linked`.
 

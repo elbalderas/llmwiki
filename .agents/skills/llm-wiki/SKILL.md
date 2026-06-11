@@ -2,13 +2,13 @@
 name: llm-wiki
 description: |
   Build and maintain an agent-curated markdown knowledge base. Use this skill when a user is accumulating sources over time and wants durable notes rather than one-off chat answers: ingest papers, articles, transcripts, PDFs, meeting notes, or pasted text; answer questions from accumulated wiki pages; lint the knowledge base; or initialize the template. Trigger on requests such as "add this to my wiki", "ingest this paper", "compile this into the knowledge base", "what does my wiki say about X", "lint the wiki", "audit the knowledge base", "research notes", "second brain", or "personal knowledge base". The implementation stays scalable by combining atomic pages, index-first navigation, sparse frontmatter, optional sharded indexes, and small helper scripts.
-references: |
-  — The "LLM Wiki" pattern from Andrej Karpathy's April 2026 gist
+reference: |
+ Andrej Karpathy's April 2026 gist https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 ---
 
 # LLM Wiki
 
-This skill maintains a project markdown wiki on behalf of the user. The user supplies source material and asks questions. The agent reads sources, writes concise wiki pages, links related pages, tracks unresolved contradictions, updates the index, and records material operations in the log.
+This skill implements an "LLM Wiki" pattern. It maintains a project markdown wiki on behalf of the user. The user supplies source material and asks questions. The agent reads sources, writes concise wiki pages, links related pages, tracks unresolved contradictions, updates the index, and records material operations in the log.
 
 ## Core Model
 
@@ -98,6 +98,8 @@ The script creates missing directories and seed files without overwriting existi
 - `references/agents-schema-integration.md` - how `AGENTS.md` anchors the schema.
 
 ## Scripts
+
+Script paths in this skill are relative to the skill's own directory — `.agents/skills/llm-wiki/` when bundled with the project. When running from the project root, or when the skill is installed elsewhere (`.claude/skills/`, `.opencode/skills/`, a global skills directory), prefix the path accordingly.
 
 - `scripts/init_wiki.py` - create the default wiki structure.
 - `scripts/wiki_search.py` - BM25 search and backlink/top-linked helpers.

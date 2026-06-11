@@ -240,6 +240,16 @@ Gap-finding is a lint pass focused on what is missing rather than what is broken
 
 Do not auto-fix lint findings without explicit user instruction. Report findings as a structured list for human review. Gap-finding suggestions are proposals only; do not ingest new sources without user approval.
 
+### Helper Scripts (Optional)
+
+If the bundled skill is present at `.agents/skills/llm-wiki/`, these stdlib-only scripts assist the operations (run from the project root):
+
+- `python .agents/skills/llm-wiki/scripts/wiki_lint.py wiki/` - structural lint checks (orphans, broken links, index gaps, frontmatter, sizing).
+- `python .agents/skills/llm-wiki/scripts/wiki_search.py "terms" --top 10` - BM25 search fallback when the index does not route a query.
+- `python .agents/skills/llm-wiki/scripts/wiki_stats.py wiki/` - size, link density, and scaling-threshold summary.
+
+Semantic lint (contradictions, stale claims, gap-finding) remains agent judgment; the scripts cover only the structural checks. If the skill directory is absent, perform all checks manually.
+
 ## User Preferences
 
 Document user preferences here as they emerge, for example summary style, preferred page sections, citation expectations, or domain-specific folder choices.
@@ -258,7 +268,7 @@ Adjust based on the wiki's growth rate.
 
 ## Constraints
 
-- `raw/` is read-only for the agent.
+- `raw/` is append-only for the agent: new source files may be added there during ingest, but existing files are never modified or deleted.
 - Do not resolve contradictions silently; surface them to the user.
 - Do not auto-fix lint findings without explicit user instruction.
 - Prefer updating existing pages over creating duplicates.

@@ -22,8 +22,10 @@ If one shard later exceeds the same threshold, split that shard by domain-specif
 Use search as a normal fallback for fuzzy questions:
 
 ```bash
-python scripts/wiki_search.py "query terms" --top 10
+python <skill-dir>/scripts/wiki_search.py "query terms" --top 10
 ```
+
+`<skill-dir>` is this skill's directory — `.agents/skills/llm-wiki/` when bundled with the project.
 
 Useful options:
 

@@ -9,8 +9,10 @@ Lint protects the wiki from slow structural and semantic drift. Run it on reques
 ## 2. Run Structural Lint
 
 ```bash
-python scripts/wiki_lint.py wiki/
+python <skill-dir>/scripts/wiki_lint.py wiki/
 ```
+
+`<skill-dir>` is this skill's directory — `.agents/skills/llm-wiki/` when bundled with the project.
 
 The script reports:
 

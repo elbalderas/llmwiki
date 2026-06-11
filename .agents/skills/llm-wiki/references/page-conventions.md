@@ -29,9 +29,9 @@ authors: []
 url:
 raw: raw/source-file.md
 ingested: 2026-04-15
-entities: []
-concepts: []
 ```
+
+Source pages may optionally list `entities: []` and `concepts: []` with the slugs of pages the source touches.
 
 Use bare slugs in frontmatter lists. Use `[[wikilinks]]` in page bodies. The scripts treat `sources`, `entities`, `concepts`, and `sources_consulted` as reference lists for link checks.
 

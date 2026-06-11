@@ -31,3 +31,7 @@ Ingest now chunks sources over ~5,000 words and never loads a source exceeding ~
 ## [2026-06-11] schema | Added template versioning (1.0.0) and CHANGELOG.md
 
 AGENTS.md now records the template version; CHANGELOG.md tracks template changes for projects that copied earlier versions.
+
+## [2026-06-11] schema | Clarified raw/ as append-only; documented helper scripts
+
+Constraints now state the agent may add new files to raw/ during ingest but never modify existing ones. Added an optional Helper Scripts section pointing at the bundled lint/search/stats scripts.

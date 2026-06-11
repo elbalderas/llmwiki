@@ -6,7 +6,7 @@ This reference describes the architecture of the knowledge base. The details her
 
 ### Raw sources
 
-`raw/` holds the user's source material: PDFs, article captures, transcripts, code repos, notes, screenshots, datasets, or any other input the user wants incorporated. They are **immutable**. The user owns this layer. The agent can read it, but should not revise it, normalize it, or add commentary inside `raw/`.
+`raw/` holds the user's source material: PDFs, article captures, transcripts, code repos, notes, screenshots, datasets, or any other input the user wants incorporated. They are **immutable**. The user owns this layer. The agent may add new source files there during ingest, but must never revise, normalize, or add commentary to existing files inside `raw/`.
 
 Immutability gives the wiki an audit trail. If generated pages drift, the user can still compare them against the original source.
 
