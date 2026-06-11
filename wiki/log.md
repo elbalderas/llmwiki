@@ -27,3 +27,7 @@ Interactive ingests now confirm emphasis with the user before wiki edits (AGENTS
 ## [2026-06-11] schema | Quantified source chunking thresholds
 
 Ingest now chunks sources over ~5,000 words and never loads a source exceeding ~25% of the context window in one read.
+
+## [2026-06-11] schema | Added template versioning (1.0.0) and CHANGELOG.md
+
+AGENTS.md now records the template version; CHANGELOG.md tracks template changes for projects that copied earlier versions.

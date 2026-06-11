@@ -1,5 +1,7 @@
 # Project Agent Notes
 
+Template version: 1.0.0 (see `CHANGELOG.md` when updating a copied template)
+
 ## Agent-Maintained Knowledge Base
 
 This project implements a persistent markdown knowledge base: raw sources are kept immutable, and an agent maintains a cross-referenced wiki that compounds knowledge over time.

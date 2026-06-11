@@ -50,6 +50,8 @@ To add this template to an existing project, copy these pieces into the project 
 
 If the target project already has an `AGENTS.md`, merge the wiki sections instead of overwriting the file.
 
+`AGENTS.md` records the template version it was copied from. When this template gains new versions, check `CHANGELOG.md` for what changed and merge the relevant sections into your copy — local preferences and custom conventions always take precedence.
+
 ## Maintain
 
 - Keep `raw/` append-only. If a source needs annotation, create a wiki page that references it instead of editing the raw file.
