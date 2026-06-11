@@ -15,13 +15,19 @@ Read short sources directly. For long PDFs, books, transcripts, or large notes, 
 
 Only inspect images that appear load-bearing from the surrounding text, such as referenced figures, charts, or diagrams.
 
-## 3. Check Existing Coverage
+## 3. Discuss Takeaways Before Writing
+
+For interactively ingested sources, summarize the key takeaways to the user before touching the wiki: what stands out, what connects to existing pages, what looks surprising or contradictory. Let the user steer emphasis — what to highlight, what to skip — and only then proceed.
+
+Skip this step when batch-ingesting multiple sources or when the user asked for unattended processing; the final report-back step covers those cases.
+
+## 4. Check Existing Coverage
 
 Before writing pages, read `wiki/index.md` or the relevant shard. Identify existing pages that the source touches and possible new pages it may justify.
 
 Confirm candidate pages by reading them. Do not create a duplicate just because the source uses slightly different wording.
 
-## 4. Write The Source Summary
+## 5. Write The Source Summary
 
 Use the page template (`assets/page.md.template`) as a starting point and create `wiki/sources/<source-slug>.md` with source frontmatter:
 
@@ -45,7 +51,7 @@ Summarize what future queries need: key claims, methods, conclusions, caveats, c
 
 End source pages with a "Where this fits" section listing `[[wikilinks]]` to relevant entity and concept pages when those pages exist.
 
-## 5. Update Existing Pages
+## 6. Update Existing Pages
 
 For each touched page, make a small targeted edit in the appropriate section. Use `str_replace`, not full rewrites. Add the source slug to frontmatter where relevant and cite the source summary in the body with `[[source-slug]]`.
 
@@ -56,13 +62,13 @@ Common outcomes:
 - New angle: add a short subsection rather than blending unrelated material into old prose.
 - Page too large: split before adding more content.
 
-## 6. Create New Pages Only When Durable
+## 7. Create New Pages Only When Durable
 
 Create a new entity or concept page when the source treats it as a real topic or future sources are likely to build on it. If it is a passing mention, link or describe it inside an existing page instead.
 
 New non-source pages need `title`, `type`, `tags`, `sources`, `created`, and `updated`. They also need at least one useful inbound link when possible.
 
-## 7. Update Index And Log
+## 8. Update Index And Log
 
 Add or update one-line index entries for all new or materially changed pages. Keep summaries tight enough for index-first navigation.
 
@@ -74,7 +80,7 @@ Append to `wiki/log.md`:
 
 Add a short note with important touched pages or contradictions when useful.
 
-## 8. Report Back
+## 9. Report Back
 
 Tell the user what changed: source page created, pages updated, pages added, contradictions flagged, and follow-up questions worth pursuing.
 

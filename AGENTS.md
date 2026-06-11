@@ -197,13 +197,14 @@ Given a source file, URL content, or pasted text:
 
 1. If it is a file, confirm it belongs under `raw/` or ask before using another location.
 2. Read the source fully before making wiki edits; chunk large sources as needed.
-3. Write or update one source-summary page in `wiki/sources/`.
-4. Identify entities, concepts, claims, contradictions, and synthesis worth persisting.
-5. Update existing pages before creating new ones when the topic already exists.
-6. Create new atomic pages only for durable concepts, entities, or synthesis.
-7. Add cross-references using `[[page-name]]` syntax.
-8. Update `wiki/index.md` for new pages or materially changed summaries.
-9. Append a log entry to `wiki/log.md`.
+3. For interactively ingested sources, summarize the key takeaways and confirm emphasis with the user before writing to the wiki. Skip this step when batch-ingesting or when the user asked for unattended processing.
+4. Write or update one source-summary page in `wiki/sources/`.
+5. Identify entities, concepts, claims, contradictions, and synthesis worth persisting.
+6. Update existing pages before creating new ones when the topic already exists.
+7. Create new atomic pages only for durable concepts, entities, or synthesis.
+8. Add cross-references using `[[page-name]]` syntax.
+9. Update `wiki/index.md` for new pages or materially changed summaries.
+10. Append a log entry to `wiki/log.md`.
 
 For substantial sources, multiple page touches are expected, but do not create pages just to satisfy a quota.
 

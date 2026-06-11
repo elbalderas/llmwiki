@@ -99,7 +99,13 @@ Optional fields:
 ```yaml
 status: draft | active | stale | contradicted
 aliases: []
+entities: []           # source pages: entity pages this source touches
+concepts: []           # source pages: concept pages this source touches
+question:              # synthesis pages: the original question that was filed back
+sources_consulted: []  # synthesis pages: pages read when filing the answer
 ```
+
+List fields (`sources`, `entities`, `concepts`, `sources_consulted`) hold bare page slugs without brackets; the lint and search scripts treat them as reference lists when checking links.
 
 Use `status: stale` when a page's claims are time-sensitive and have not been reviewed in more than 90 days. Use `status: contradicted` when lint or ingest finds an unresolved contradiction. Do not delete contested content silently.
 
@@ -191,13 +197,14 @@ Given a source file, URL content, or pasted text:
 
 1. If it is a file, confirm it belongs under `raw/` or ask before using another location.
 2. Read the source fully before making wiki edits; chunk large sources as needed.
-3. Write or update one source-summary page in `wiki/sources/`.
-4. Identify entities, concepts, claims, contradictions, and synthesis worth persisting.
-5. Update existing pages before creating new ones when the topic already exists.
-6. Create new atomic pages only for durable concepts, entities, or synthesis.
-7. Add cross-references using `[[page-name]]` syntax.
-8. Update `wiki/index.md` for new pages or materially changed summaries.
-9. Append a log entry to `wiki/log.md`.
+3. For interactively ingested sources, summarize the key takeaways and confirm emphasis with the user before writing to the wiki. Skip this step when batch-ingesting or when the user asked for unattended processing.
+4. Write or update one source-summary page in `wiki/sources/`.
+5. Identify entities, concepts, claims, contradictions, and synthesis worth persisting.
+6. Update existing pages before creating new ones when the topic already exists.
+7. Create new atomic pages only for durable concepts, entities, or synthesis.
+8. Add cross-references using `[[page-name]]` syntax.
+9. Update `wiki/index.md` for new pages or materially changed summaries.
+10. Append a log entry to `wiki/log.md`.
 
 For substantial sources, multiple page touches are expected, but do not create pages just to satisfy a quota.
 
@@ -224,7 +231,12 @@ Scan the wiki and report:
 - Missing or malformed frontmatter.
 - Oversized pages that should be split.
 
-Do not auto-fix lint findings without explicit user instruction. Report findings as a structured list for human review.
+Gap-finding is a lint pass focused on what is missing rather than what is broken. Report:
+
+- Important concepts mentioned across pages but lacking their own page.
+- Data gaps that new sources could fill; suggest questions to investigate and sources to look for (for example via a web search).
+
+Do not auto-fix lint findings without explicit user instruction. Report findings as a structured list for human review. Gap-finding suggestions are proposals only; do not ingest new sources without user approval.
 
 ## User Preferences
 

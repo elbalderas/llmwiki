@@ -19,3 +19,7 @@ Added the reference-list fields already used by the skill workflows and scripts 
 ## [2026-06-11] schema | Defined gap-finding in the Lint operation
 
 Added gap-finding checks (concepts lacking pages, data gaps fillable by new sources) to AGENTS.md so the monthly gap-finding cadence references a defined operation.
+
+## [2026-06-11] schema | Added pre-write takeaway discussion step to Ingest
+
+Interactive ingests now confirm emphasis with the user before wiki edits (AGENTS.md step 3, ingest-workflow step 3); batch/unattended ingests skip it. Resynced AGENTS.md.template with the live schema.
