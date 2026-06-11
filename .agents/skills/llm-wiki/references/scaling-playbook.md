@@ -41,9 +41,18 @@ Run structural lint frequently enough that reports stay reviewable. Hub pages an
 
 At this size, the search helper may eventually need a persistent index. The current `--cache` flag is reserved for that future extension.
 
+## When Questions Turn Relational
+
+Page count is not the only trigger. If queries routinely take relational shapes — who did what, what connects to what, paths between entities — grep-based backlinks stop being enough at any size. Two off-ramps, milder first:
+
+1. **A typed graph layer.** Declare typed relationships in page frontmatter (predicate, object, source, evidence quote), compile them into a queryable index such as SQLite, and keep markdown canonical so the graph can be deleted and rebuilt at any time. The [praneybehl/llm-wiki-plugin](https://github.com/praneybehl/llm-wiki-plugin) implements this approach if you want a reference.
+2. **A real database**, when the data itself is relational or transactional rather than the questions occasionally being so. At that point the wiki becomes commentary on the system of record, not the record itself.
+
+Do not build either preemptively. The trigger is recurring relational questions the index and backlinks answer poorly, not the anticipation of them.
+
 ## Around 1,000 Pages
 
-Re-evaluate whether markdown is still the right storage model. Consider a database when the user's questions are mostly relational, when lint reports are consistently too large, or when the schema has grown into a database schema expressed in markdown.
+Re-evaluate whether markdown is still the right storage model. Consider a database when the user's questions are mostly relational (see "When Questions Turn Relational"), when lint reports are consistently too large, or when the schema has grown into a database schema expressed in markdown.
 
 ## Do Not Shard Early
 
