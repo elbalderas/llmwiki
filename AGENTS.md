@@ -1,6 +1,6 @@
 # Project Agent Notes
 
-Template version: 1.2.2 (see `CHANGELOG.md` when updating a copied template)
+Template version: 1.1.0 (see `CHANGELOG.md` when updating a copied template)
 
 ## Agent-Maintained Knowledge Base
 
