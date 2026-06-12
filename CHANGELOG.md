@@ -1,6 +1,8 @@
 # Changelog
 
-Notable changes to this template. Versions follow semver: patch for typo/doc fixes, minor for new schema fields or workflow steps, major for breaking schema changes that require migrating existing wiki pages.
+Notable changes to this template. Versions follow semver: patch for fixes and clarifications, minor for backward-compatible additions (new schema fields, workflow steps, or tooling), major for breaking schema changes that require migrating existing wiki pages.
+
+Any commit that touches `AGENTS.md` or the bundled skill (`.agents/skills/llm-wiki/`, including `assets/AGENTS.md.template`) ships into instances and must bump at least the patch version — those files are what the `Template version:` marker identifies. Changes confined to this repo's own meta files (this changelog, `LICENSE`, the template repo's `README.md`) do not require a bump.
 
 The current version is recorded at the top of `AGENTS.md`. To update a project that copied an older template, diff your `AGENTS.md` against this repo's and merge section by section — your local "User Preferences" and any custom page types or tags take precedence.
 
