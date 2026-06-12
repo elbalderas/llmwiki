@@ -1,1 +1,4 @@
 .DS_Store
+
+# Obsidian vault config (local tooling, not part of the template)
+.obsidian/

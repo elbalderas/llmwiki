@@ -76,6 +76,17 @@ None of these are required; adopt one when its workflow shows up, and record any
 
 ## Dependencies
 
-Normal use has no runtime dependencies. The wiki is plain markdown plus a git repository. — no build step, no runtime, no packages. Works with any agentic coding tool that reads a context file.
+Core use has no runtime dependencies. The wiki is plain markdown plus a git repository — no build step, no runtime, no packages. Works with any agentic coding tool that reads a context file.
 
-The bundled skill scripts can optionally lint, summarize stats, bootstrap a wiki, and search wiki pages.
+The bundled skill scripts (lint, stats, search) need only Python 3 with the standard library.
+
+Ingesting Office-format sources (`.docx`, `.pptx`, `.ppt`) adds two tools:
+
+- **[markitdown](https://github.com/microsoft/markitdown)** — extracts the text layer of docx/pptx files as markdown. Required for any Office-format ingest.
+  - All platforms: `pip install "markitdown[all]"`
+- **[LibreOffice](https://www.libreoffice.org)** — provides headless `soffice` for converting legacy formats (`.ppt`, `.doc`) and for rendering documents to PDF so the agent can visually read slides whose annotated graphics carry meaning. Only needed for legacy formats or image-heavy sources.
+  - macOS: `brew install --cask libreoffice`
+  - Windows: `winget install TheDocumentFoundation.LibreOffice`
+  - Linux (Debian/Ubuntu): `sudo apt install libreoffice`
+
+See the Office-Format Sources section in `AGENTS.md` for how the agent uses these during ingest.

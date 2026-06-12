@@ -1,6 +1,6 @@
 # Project Agent Notes
 
-Template version: 1.0.0 (see `CHANGELOG.md` when updating a copied template)
+Template version: 1.1.0 (see `CHANGELOG.md` when updating a copied template)
 
 ## Agent-Maintained Knowledge Base
 
@@ -209,6 +209,21 @@ Given a source file, URL content, or pasted text:
 10. Append a log entry to `wiki/log.md`.
 
 For substantial sources, multiple page touches are expected, but do not create pages just to satisfy a quota.
+
+#### Office-Format Sources (docx, pptx, ppt)
+
+The agent's file reader cannot open Office formats directly; PDFs and images it can read natively, including visually.
+
+Tooling: `markitdown` (`pip install "markitdown[all]"`, all platforms) is required for text extraction; LibreOffice (`soffice`) is needed only for legacy-format conversion and PDF renders. Per-OS install commands are listed in `README.md` under Dependencies. If a needed tool is missing, give the user the install command for their platform instead of improvising another extraction path.
+
+During ingest of an Office-format source:
+
+1. Extract the text layer with `markitdown "raw/<file>"` and read the resulting markdown, applying the normal chunking rules. The original file in `raw/` remains the canonical source referenced by the `raw:` frontmatter field.
+2. Legacy binary formats (`.ppt`, `.doc`) are not supported by markitdown. Convert them to the modern format or PDF first (for example `soffice --headless --convert-to pdf` if LibreOffice is installed). If no converter is available, ask the user to export a PDF rather than skipping or partially ingesting the source.
+3. markitdown drops all images. When a source's figures are load-bearing - especially slides with annotated screenshots (arrows, callouts, zones drawn over images) - obtain a PDF render of the whole document and read the relevant pages visually. Do not rely on images extracted from the zip container (`ppt/media/`, `word/media/`): annotations are usually separate shape overlays and are lost that way.
+4. Store derived artifacts (PDF renders, extracted figures) in `raw/assets/<source-slug>/`. They are derived copies, not sources; the `raw:` field keeps pointing at the original file.
+5. Describe each load-bearing figure as prose on the wiki pages it supports. Wiki text must stand alone for query sessions; a link to an asset is a pointer for humans, never a substitute for the description.
+6. If a source is ingested text-only because no render was available, say so in the source page (for example a `Figures not yet inspected` note) so the gap is visible to lint and future sessions.
 
 ### Query - Answer From The Wiki
 
