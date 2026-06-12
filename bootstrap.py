@@ -168,6 +168,11 @@ def ensure_gitignore(target_root: Path) -> None:
     print(f".gitignore: added {', '.join(missing)}")
 
 
+def schema_body(text: str) -> str:
+    """Drop the Template version line so provenance stamps don't read as schema drift."""
+    return re.sub(r"Template version: [^\n]*", "", text, count=1)
+
+
 def stamp_provenance(agents_path: Path, origin: str) -> None:
     date = datetime.date.today().isoformat()
     line = (
@@ -238,15 +243,18 @@ def cmd_init(args: argparse.Namespace) -> int:
         return rc
 
     agents = target / "AGENTS.md"
-    pre_existing = agents.exists() and agents.resolve() != (REPO_ROOT / "AGENTS.md").resolve()
+    existed_before = agents.exists()
+    pre_existing = existed_before and agents.resolve() != (REPO_ROOT / "AGENTS.md").resolve()
 
     load_init_module().init_wiki(target, args.wiki_dir, args.raw_dir)
     copy_skill(target)
     ensure_gitignore(target)
+    if not existed_before:
+        stamp_provenance(agents, template_origin())
     if not (target / ".git").exists():
         print(f"Note: {target} is not a git repository. Consider: git -C {target} init")
 
-    if pre_existing and agents.read_text(encoding="utf-8") != TEMPLATE_FILE.read_text(encoding="utf-8"):
+    if pre_existing and schema_body(agents.read_text(encoding="utf-8")) != schema_body(TEMPLATE_FILE.read_text(encoding="utf-8")):
         print()
         print("MERGE REQUIRED: the project already had an AGENTS.md; it was left untouched.")
         print("Merge the template schema into it section by section - your local User")

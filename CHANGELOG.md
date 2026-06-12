@@ -4,6 +4,11 @@ Notable changes to this template. Versions follow semver: patch for typo/doc fix
 
 The current version is recorded at the top of `AGENTS.md`. To update a project that copied an older template, diff your `AGENTS.md` against this repo's and merge section by section — your local "User Preferences" and any custom page types or tags take precedence.
 
+## 1.2.1 — 2026-06-12
+
+- `bootstrap.py init` now stamps the same provenance line as `new` when it creates `AGENTS.md`; the unstamped copy referenced a `CHANGELOG.md` that is not copied into instances.
+- The AGENTS.md merge check ignores the `Template version:` line, so re-running `init` over an instantiated project no longer reports a false MERGE REQUIRED (exit 3). Genuinely customized schemas still do.
+
 ## 1.2.0 — 2026-06-12
 
 - Added `bootstrap.py` with three modes. `check` validates dependencies (Python ≥ 3.9, git, markitdown, LibreOffice) with per-OS install hints; missing optional tools warn, `--strict` makes them fail. `init` instantiates the template into an existing project: idempotent, copies the bundled skill, merges `.gitignore`, and when the project already has its own `AGENTS.md` leaves it untouched and prints merge instructions (exit code 3). `new <path>` / `new --here` create a fresh project: detach from template history, write a minimal instance README, record template version and origin in `AGENTS.md`, and make the initial commit.
