@@ -4,6 +4,10 @@ Notable changes to this template. Versions follow semver: patch for typo/doc fix
 
 The current version is recorded at the top of `AGENTS.md`. To update a project that copied an older template, diff your `AGENTS.md` against this repo's and merge section by section — your local "User Preferences" and any custom page types or tags take precedence.
 
+## 1.2.2 — 2026-06-12
+
+- `init_wiki.py` drops a `.gitkeep` into scaffold directories that start empty (`raw/assets/` and the four wiki subdirectories), so projects created with `bootstrap.py new <path>` or `init` commit the same transport-safe structure as `new --here` clones. Git does not track empty directories, so these instances previously lost their scaffold when pushed and re-cloned. Re-running `init` repairs instances missing the markers.
+
 ## 1.2.1 — 2026-06-12
 
 - `bootstrap.py init` now stamps the same provenance line as `new` when it creates `AGENTS.md`; the unstamped copy referenced a `CHANGELOG.md` that is not copied into instances.

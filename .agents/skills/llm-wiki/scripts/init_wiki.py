@@ -34,12 +34,16 @@ TEMPLATE_FILES = [
 ]
 
 
-def create_directory(path: Path, label: str, created: list[str], skipped: list[str]) -> None:
+def create_directory(path: Path, label: str, created: list[str], skipped: list[str], keep: bool = False) -> None:
     if path.exists():
         skipped.append(label)
-        return
-    path.mkdir(parents=True)
-    created.append(label)
+    else:
+        path.mkdir(parents=True)
+        created.append(label)
+    # Git does not track empty directories; .gitkeep makes the scaffold survive transport.
+    if keep and not any(path.iterdir()):
+        (path / ".gitkeep").touch()
+        created.append(f"{label}.gitkeep")
 
 
 def copy_template(
@@ -83,10 +87,10 @@ def init_wiki(project_root: Path, wiki_dir: str, raw_dir: str) -> None:
 
     create_directory(wiki, f"{wiki_dir}/", created, skipped)
     for subdir in WIKI_SUBDIRS:
-        create_directory(wiki / subdir, f"{wiki_dir}/{subdir}/", created, skipped)
+        create_directory(wiki / subdir, f"{wiki_dir}/{subdir}/", created, skipped, keep=True)
 
     create_directory(raw, f"{raw_dir}/", created, skipped)
-    create_directory(raw / "assets", f"{raw_dir}/assets/", created, skipped)
+    create_directory(raw / "assets", f"{raw_dir}/assets/", created, skipped, keep=True)
 
     for template_name, target_pattern in TEMPLATE_FILES:
         src = TEMPLATES / template_name
