@@ -36,7 +36,7 @@ Every substantial operation updates `wiki/log.md`. `wiki/index.md` is updated wh
 ### New project
 
 ```sh
-git clone <template-url> my-kb && cd my-kb && python3 bootstrap.py new --here
+git clone https://github.com/elbalderas/llmwiki.git my-kb && cd my-kb && python3 bootstrap.py new --here
 ```
 
 This validates dependencies, detaches the clone from template history (fresh `git init` plus an initial commit), replaces the framework docs with a short instance README, and records the template version and origin in `AGENTS.md`. Git deliberately never executes scripts during clone or checkout, so the bootstrap is a one-liner you run right after cloning rather than a checkout hook.
@@ -44,7 +44,7 @@ This validates dependencies, detaches the clone from template history (fresh `gi
 ### Existing project
 
 ```sh
-git clone <template-url> llm-wiki-template
+git clone https://github.com/elbalderas/llmwiki.git llm-wiki-template
 python3 llm-wiki-template/bootstrap.py init ~/path/to/your-project
 ```
 
