@@ -4,6 +4,12 @@ Notable changes to this template. Versions follow semver: patch for typo/doc fix
 
 The current version is recorded at the top of `AGENTS.md`. To update a project that copied an older template, diff your `AGENTS.md` against this repo's and merge section by section — your local "User Preferences" and any custom page types or tags take precedence.
 
+## 1.2.0 — 2026-06-12
+
+- Added `bootstrap.py` with three modes. `check` validates dependencies (Python ≥ 3.9, git, markitdown, LibreOffice) with per-OS install hints; missing optional tools warn, `--strict` makes them fail. `init` instantiates the template into an existing project: idempotent, copies the bundled skill, merges `.gitignore`, and when the project already has its own `AGENTS.md` leaves it untouched and prints merge instructions (exit code 3). `new <path>` / `new --here` create a fresh project: detach from template history, write a minimal instance README, record template version and origin in `AGENTS.md`, and make the initial commit.
+- README: the Start and Integrate sections now document the bootstrap one-liners; the manual copy path remains as fallback. Git never executes scripts during clone/checkout, so the new-project flow is a one-liner run right after cloning.
+- Fixed: resynced `assets/AGENTS.md.template` with the live schema — it was missing the 1.1.0 Office-Format Sources section, so newly instantiated projects would have received the 1.0.0 schema.
+
 ## 1.1.0 — 2026-06-11
 
 - Ingest: added an Office-Format Sources convention to `AGENTS.md`. Text is extracted with markitdown (`.docx`/`.pptx`); legacy formats (`.ppt`, `.doc`) are converted via LibreOffice before ingest; when a source's figures are load-bearing — especially annotated slides — the agent reads a PDF render visually instead of relying on zip-extracted media, which loses shape-overlay annotations.

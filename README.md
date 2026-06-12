@@ -33,6 +33,31 @@ Every substantial operation updates `wiki/log.md`. `wiki/index.md` is updated wh
 
 ## Start
 
+### New project
+
+```sh
+git clone <template-url> my-kb && cd my-kb && python3 bootstrap.py new --here
+```
+
+This validates dependencies, detaches the clone from template history (fresh `git init` plus an initial commit), replaces the framework docs with a short instance README, and records the template version and origin in `AGENTS.md`. Git deliberately never executes scripts during clone or checkout, so the bootstrap is a one-liner you run right after cloning rather than a checkout hook.
+
+### Existing project
+
+```sh
+git clone <template-url> llm-wiki-template
+python3 llm-wiki-template/bootstrap.py init ~/path/to/your-project
+```
+
+Idempotent: creates what is missing, never overwrites. If your project already has an `AGENTS.md`, the script leaves it untouched and prints merge instructions instead.
+
+### Dependency check only
+
+```sh
+python3 bootstrap.py check
+```
+
+### Then
+
 1. Ensure your coding agent reads `AGENTS.md` as project context.
 2. Add source files to `raw/`.
 3. Keep source files unchanged once added.
@@ -41,7 +66,7 @@ Every substantial operation updates `wiki/log.md`. `wiki/index.md` is updated wh
 
 ## Integrate
 
-To add this template to an existing project, copy these pieces into the project root:
+`bootstrap.py init` performs the integration for you. To do it manually instead, copy these pieces into the project root:
 
 - `AGENTS.md` for the wiki schema and operating rules.
 - `wiki/` for the generated knowledge base.
